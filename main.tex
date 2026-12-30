@@ -1,0 +1,381 @@
+\documentclass[14pt,aspectratio=43]{beamer}
+\usetheme{Copenhagen}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercovered{transparent}
+\setbeamerfont{institute}{size=\normalsize}
+\usecolortheme{default}
+
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shadows}
+
+\definecolor{stepA}{HTML}{E8EEF7}
+\definecolor{stepB}{HTML}{D3E0F1}
+\definecolor{stepC}{HTML}{B9CDE8}
+\definecolor{goal}{HTML}{1F3A68}
+\definecolor{edge}{HTML}{4A6C9E}
+
+\tikzset{
+  stepbox/.style={
+    rectangle, rounded corners=7pt, draw=edge, line width=0.9pt,
+    minimum height=3.1cm, text width=2.7cm, align=center,
+    font=\bfseries, drop shadow={opacity=0.15}
+  },
+  tag/.style={font=\tiny\bfseries, text=edge, anchor=north},
+  flow/.style={-{Stealth[length=3.2mm, width=2.6mm]}, line width=1.5pt, draw=edge}
+}
+
+\title{Invariance of Dimension for Topological Manifolds}
+\subtitle{Fall 2026 DRP}
+\author{Sam Spektor}
+\institute{Rutgers University}
+\date[Dec 2026]
+{December 11, 2026}
+\begin{document}
+
+\maketitle
+
+\section{Definition and Examples}
+\begin{frame}{Definition of a Topological Manifold}
+\begin{definition}
+    A topological space $M$ is a topological $n$-manifold if
+        \begin{itemize}
+        \item $M$ is Hausdorff.
+        \item $M$ is second countable - $M$ has a countable basis.
+        \item \textcolor{blue}{$M$ is locally Euclidean of dimension $n$ - each point $p \in M$ has an open set $U$ containing it such that $U \cong V$ for open $V \subseteq \mathbb{R}^n$}.
+
+        \end{itemize}
+
+\end{definition}
+\end{frame}
+        
+%\begin{frame}{The Sphere $S^2$}
+%begin{example}
+%\footnotesize
+%A sphere $S^2$ is a topological 2-manifold.
+%\end{example}
+%\begin{block}{Proof}
+    %$S^2$ is Hausdorff as $S^2$ is a subspace of $\mathbb{R}^3$
+            %and subspaces of Hausdorff spaces are always Hausdorff. %Similarly, $S^2$ is second countable because $\mathbb{R}^3$ is %second countable via basis elements centered at rational points %with rational radii, and subspaces of second countable spaces %are second countable.
+%\end{block}
+%\end{frame}
+%\begin{frame} {$S^2$ continued}
+%\begin{block}{Proof (cont.)}
+   % Lastly, the six open hemispheres
+               % $\{\pm x > 0\}$, $\{\pm y > 0\}$, $\{\pm z > 0\}$ cover %$S^2$.
+                %For example, on $U_z^+ = \{z > 0\}$ the projection
+                %\[\varphi : U_z^+ \to B^2, \qquad (x,y,z) \mapsto (x,y)\]
+                %is a homeomorphism onto the open unit disk, with inverse
+                %$(x,y) \mapsto \big(x,\, y,\, \sqrt{1 - x^2 - y^2}\big)$.
+                %The other five hemispheres are similar.  
+        
+       
+        %\end{block}
+    
+%\end{frame}
+
+    %\begin{frame}{$\mathbb{R}^\omega$ in the Product, Uniform, and Box %Topologies}
+    %\begin{example}[$\mathbb{R}^\omega$] $\mathbb{R}^\omega$ is not a %manifold in any of the product, uniform, or box topologies.
+    %$\mathbb{R}^\omega$ under any of the three topologies is not locally Euclidean as $\mathbb{R}^\omega$ is not locally compact while open subsets of $\mathbb{R}^n$ are. 
+
+
+
+    %\end{example}
+
+
+    
+
+%\end{frame}
+
+\section{Dimensional Invariance Theorem Statement}
+\begin{frame}{Dimension is Well Defined for Topological Manifolds}
+\begin{theorem}[Topological Invariance of Dimension]
+If $U \subseteq \mathbb{R}^n$ and $V \subseteq \mathbb{R}^m$ are nonempty open sets with $U \cong V$, then $n = m$. Equivalently, a nonempty topological manifold cannot be both an $n$-manifold and an $m$-manifold unless $n = m$.
+\end{theorem}
+\end{frame}
+
+\section{Path to the Proof}
+\begin{frame}{Path to the Proof}
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=0.6cm]
+
+  \node[stepbox, fill=stepA] (sperner)
+    {\vphantom{Ag}\\ Sperner's\\ Lemma};
+
+  \node[stepbox, fill=stepB, right=of sperner] (fixed)
+    {\vphantom{Ag}\\ Brouwer's\\ Fixed Point\\ Theorem};
+
+  \node[stepbox, fill=stepC, right=of fixed] (invariance)
+    {\vphantom{Ag}\\ Invariance\\ of\\ Domain};
+
+  \node[stepbox, fill=goal, draw=goal, text=white, right=of invariance] (cor)
+    {\vphantom{Ag}\\ Invariance\\ of\\ Dimension};
+
+  \node[tag] at ([yshift=-7pt]sperner.north)    {STEP 1};
+  \node[tag] at ([yshift=-7pt]fixed.north)      {STEP 2};
+  \node[tag] at ([yshift=-7pt]invariance.north) {STEP 3};
+  \node[tag, text=stepC] at ([yshift=-7pt]cor.north) {THE GOAL};
+
+  \draw[flow] (sperner)    -- (fixed);
+  \draw[flow] (fixed)      -- (invariance);
+  \draw[flow] (invariance) -- (cor);
+
+\end{tikzpicture}%
+}
+\end{frame}
+
+ \section{Sperner's Lemma}
+ \begin{frame}{Definitions used in Sperner's Lemma}
+ \footnotesize
+ \begin{definition}{}
+ \begin{itemize}
+ \item $\Delta^n = \{x \in \mathbb{R}^{n+1} : x_i \ge 0, x_0+x_1+...+x_n = 1\}$
+ \item A Triangulation T of $\Delta^n$ is a finite set of n-simplicies $\sigma_1, \sigma_2,...,\sigma_n$ such that $\sigma_1 \cup \sigma_2 \cup ... \cup \sigma_n = \Delta^n$ and for any $\sigma_i \ne \sigma_j, \sigma_i \cap \sigma_j = \emptyset$ or $\sigma_i$ and $\sigma_j$ share a face
+ \item A {Sperner coloring} of a triangulation $T$ of $\Delta^n$ is a function
+$\ell : V(T) \to \{0, 1, \dots, n\}$ such that for every vertex $v$:
+\[
+  \ell(v) = i \ \Longrightarrow\ v_i > 0.
+\]
+\end{itemize}
+\end{definition}
+\end{frame}
+
+
+\begin{frame}{Sperner's Lemma}
+\begin{theorem}[Sperner's Lemma]
+  Let $T$ be a triangulation of $\Delta^n$ with a Sperner coloring.
+  Then the number of \alert{fully colored} small $n$-simplices of $T$
+  (those whose $n+1$ vertices use all colors $0, \dots, n$) is \alert{odd}.
+\end{theorem}
+\end{frame}
+
+\begin{frame}{$\Delta^2$ and a Sperner Coloring}
+\centering
+\resizebox{!}{0.74\textheight}{%
+\begin{tikzpicture}[x={(-0.75cm,-0.6cm)}, y={(1.2cm,-0.05cm)}, z={(0cm,1.2cm)}, scale=3,
+  vtx/.style={circle, draw=black, line width=0.4pt, inner sep=1.6pt, font=\scriptsize\bfseries, text=white}]
+
+  \foreach \a/\b/\c in {3/0/0,2/1/0,1/2/0,0/3/0,2/0/1,1/1/1,0/2/1,1/0/2,0/1/2,0/0/3}
+    \coordinate (p\a\b\c) at (\a/3,\b/3,\c/3);
+  \coordinate (O) at (0,0,0);
+
+  \draw[->, thick] (p300) -- (1.45,0,0) node[below left] {$x$};
+  \draw[->, thick] (p030) -- (0,1.45,0) node[right] {$y$};
+  \draw[->, thick] (p003) -- (0,0,1.45) node[above] {$z$};
+
+  \fill[blue!8, opacity=0.85] (p300) -- (p030) -- (p003) -- cycle;
+  \fill[yellow!55, opacity=0.9] (p201) -- (p111) -- (p102) -- cycle;
+  \fill[yellow!55, opacity=0.9] (p102) -- (p012) -- (p003) -- cycle;
+  \fill[yellow!55, opacity=0.9] (p111) -- (p201) -- (p210) -- cycle;
+
+  \draw[dashed, gray!70] (O) -- (p300);
+  \draw[dashed, gray!70] (O) -- (p030);
+  \draw[dashed, gray!70] (O) -- (p003);
+  \fill[gray!70] (O) circle (0.6pt) node[gray, left=1pt] {\scriptsize $O$};
+
+  \draw[thick] (p300) -- (p030) -- (p003) -- cycle;
+  \draw (p210) -- (p201);  \draw (p120) -- (p102);
+  \draw (p210) -- (p012);  \draw (p120) -- (p021);
+  \draw (p201) -- (p021);  \draw (p102) -- (p012);
+
+  
+  \foreach \p/\col/\lab in {300/red/0,210/red/0,120/blue/1,030/blue/1,
+                           201/green!60!black/2,111/blue/1,021/green!60!black/2,
+                           102/red/0,012/blue/1,003/green!60!black/2}
+    \node[vtx, fill=\col] at (p\p) {\lab};
+
+  \node[right=5pt, font=\scriptsize] at (p300) {$e_0=(1,0,0)$};
+  \node[below=3pt, font=\scriptsize] at (p030) {$e_1=(0,1,0)$};
+  \node[right=4pt, font=\scriptsize] at (p003) {$e_2=(0,0,1)$};
+\end{tikzpicture}%
+}
+
+\footnotesize Colors: \textcolor{red}{0}, \textcolor{blue}{1}, \textcolor{green!60!black}{2}.
+Shaded: the 3 fully colored triangles (an odd number).
+\end{frame}
+
+\section{Brouwer's Fixed Point Theorem}
+    \begin{frame} {Brouwer's Fixed Point Theorem}
+    \begin{theorem}[Brouwer's Fixed Point Theorem]
+    For a continuous function $f:\overline{B^n} \rightarrow \overline{B^n}$  defined on the closed unit ball in $\mathbb{R}^n$, f has at least one fixed point. That is, $\exists x \in \overline{B^n}$ such that $f(x) = x$.
+    
+    \end{theorem}
+
+    \begin{block} {Sperner's Lemma $\rightarrow$ Brouwer's Fixed Point Theorem}
+    Using the fact that $\Delta^n \cong \overline{B^n}$, we show that if $\Delta^n$ has the Fixed Point property, $\overline{B^n}$ has it too. 
+
+    \end{block}
+
+
+    \end{frame}
+
+    \begin{frame}{Note on Homeomorphisms}
+    \scriptsize
+    \begin{lemma}[Homeomorphisms preserve the fixed point property]
+  If $h : X \to Y$ is a homeomorphism and $Y$ has the fixed point property,
+  then so does $X$.
+\end{lemma}
+
+\begin{proof}
+  Let $f : X \to X$ be continuous, and define
+  \[
+    g = h \circ f \circ h^{-1} : Y \to Y.
+  \]
+  Then $g$ is continuous, as a composition of continuous maps, so it has a fixed
+  point $y = g(y)$. Let $x = h^{-1}(y)$. Then $f$ has fixed point $x$.
+  \[
+    x = h^{-1}(y) = h^{-1}\big(g(y)\big)
+      = h^{-1}\Big(h\big(f(h^{-1}(y))\big)\Big)
+      = f\big(h^{-1}(y)\big) = f(x).
+  \]
+
+\end{proof}
+
+ \end{frame}
+
+
+\begin{frame}{$\Delta^n$ has the Fixed Point Property}
+\scriptsize
+Let $f:\Delta^n\to\Delta^n$ be continuous with no fixed point for the sake of contradiction
+
+\begin{block}{Coloring for $\Delta^n$}
+    Given $\Delta^n$ define a coloring of its triangulation T as vertex $\ell(v) = i$ if $f(v)_i < v_i$. This is a valid Sperner coloring of $\Delta^n$.
+    \end{block}
+
+    \begin{block} {Proof. }
+    Since we know that under a given continuous function $f:\Delta^n \rightarrow \Delta^n$,  no vertex $v \in \Delta^n$ has $f(v) = v$. Since\[
+  \sum_{i=0}^{n} f(v)_i = \sum_{i=0}^{n} v_i = 1
+\]
+and $f(v) \ne v$,there cannot be $f(v)_i\ge v_i$ for all $i \in \{0,...,n\}$. Thus, $\exists i$ such that $f(v)_i<v_i$.
+
+
+    \end{block}
+
+
+
+
+\end{frame}
+
+
+\begin{frame}{$\Delta^n$ has Fixed Point Property (cont.)}
+
+\begin{block}{Setup}
+For each $k \in \mathbb{N}$, let $T_k$ be a triangulation of $\Delta^n$ whose simplicies all have diameter $ \frac{1}{k}$.Give it the coloring described on the previous slide. By Sperner's Lemma, each $T_k$ must have a fully colored simplex. Label its verticies by their colors $w_0^{k},w_1^{k},,...,w_n^{k}$. For given vertex $i$, $\ell(w_i^{k}) =i$, so $f(w_i^{k})_i < (w_i^{k})_i$.
+
+
+\end{block}
+\end{frame}
+
+\begin{frame}{Searching for Contradiction}
+\footnotesize
+\begin{block}{Proof}
+By compactness of $\Delta^n$, the sequence $\{w_0^{n}:n \in \mathbb{N}\}$ has a convergent subsequence with a limit in $\Delta^n$.
+Call the subsequence  $\{w_0^{k}:k \in \mathbb{N}\}$ its limit $x^*$, so $w_0^{k} \rightarrow x^*$. Indexing the same sequence of verticies for any other color $i \in \{0,..,n\}$, by triangle inequality,\[
+        |w_i^{k}-x^*|\le|w_i^{k}- w_0^{k}| + |w_0^{k}-x^*| < \frac{1}{k} + |w_0^{k}-x^*|\rightarrow 0
+\]
+as $k \rightarrow \infty$. Thus, for a fixed color $i$, we can find a sequence $w_i^{1},w_i^{2},...$ that converges to $x^*$.
+
+
+
+
+
+
+
+\end{block}
+\end{frame}
+\begin{frame}{Searching for Contradiction (cont.)}
+\begin{block}{Proof (cont.)}
+\footnotesize
+Fix $i \in \{0,\dots,n\}$. Since $w_i^{(k)}$ has color $i$, along the subsequence
+\[
+  a_k = \big(w_i^{(k)}\big)_i - f\big(w_i^{(k)}\big)_i > 0 \quad \text{for all } k.
+\]
+A convergent sequence of positive numbers has a limit $\ge 0$, so by continuity of
+$f$ and of coordinate projections,
+\[
+  \lim_{k \to \infty} a_k = x^*_i - f(x^*)_i \ge 0,
+  \quad\text{i.e.}\quad f(x^*)_i \le x^*_i \ \ \forall i.
+\]
+\end{block}
+\end{frame}
+
+\begin{frame}{The Contradiction}
+\begin{block}{Proof (cont.)}
+\footnotesize
+Since $x^*, f(x^*) \in \Delta^n$,
+\[
+  \sum_{i=0}^{n} f(x^*)_i = 1 = \sum_{i=0}^{n} x^*_i.
+\]
+We have $f(x^*)_i \le x^*_i$ for every $i$; if any inequality were strict, the
+left sum would be smaller than the right. Hence
+\[
+  f(x^*)_i = x^*_i \ \ \forall i \in \{0,\dots,n\} \implies f(x^*) = x^*,
+\]
+contradicting the assumption that $f$ has no fixed point. $\blacksquare$
+\end{block}
+\end{frame}
+
+\section{Implications of Brouwer's Fixed Point Theorem}
+\begin{frame}
+\begin{block}{Brouwer's Fixed Point Theorem $\Rightarrow$ Brouwer's Invariance of Domain Theorem}
+A direct consequence of Brouwer's Fixed Point Theorem is Brouwer's Invariance of Domain Theorem. It states, Let ${U}$ be an open subset of ${{\mathbb R}^n}$, and let $f: U \rightarrow {\mathbb{R}^n}$ be a continuous injective map. Then ${f(U)}$ is also open.
+\end{block}
+\begin{lemma} {Brouwer's Invariance of Domain Theorem $\Rightarrow$ a nonempty open subset U of $\mathbb{R}^n$ cannot be homeomorphic to an open subset V of $\mathbb{R}^m$ if $n\ne m$}.
+
+\end{lemma}
+\end{frame}
+\begin{frame}{Proof}
+\begin{proof}
+\footnotesize
+Assume for the sake of contradiction, that for $n \ne m$ there is some homeomorphism $h$ such that \[
+h:U \rightarrow V
+\]
+where $V$ is an open subset of $\mathbb{R}^m$. WLOG, let $n>m$ (argument for $m>n$ is symmetric). Define the inclusion map $\iota:\mathbb{R}^m \rightarrow \mathbb{R}^n$ where $(y_1,y_2,...,y_m) \mapsto (y_1,y_2,...,y_m,0,...,0)$. $\iota$ is clearly injective and it is also continuous because the first m components of $\iota$ have $\iota_i(y) = y_i$, a projection and the last $n-m$ components of $\iota$ have $\iota_i(y) = 0$ which is a constant map. 
+\end{proof}
+\end{frame}
+\begin{frame}{Proof (cont).}
+\begin{proof}
+\scriptsize
+Finally, consider the function. 
+\[f:U \rightarrow \mathbb{R}^n, f = \iota \circ h
+\]
+$f$ is continuous and injective because it is the composition of continuous and injective map. However, \[f(U) = \iota(h(U)) = \iota(V) = V \times \{0\} \times,...,\{0\}\] which is not open in $\mathbb{R}^n$, contradicting Brouwer's Invariance of Domain Theorem and proving that for nonempty open subsets $U \subseteq \mathbb{R}^n$ and $V \subseteq \mathbb{R}^m$ with $n \ne m$, $U \ncong V$. Equivalently, for $n\ne m$ a nonempty topological manifold cannot be both an $n$-manifold and an $m$-manifold.
+
+
+
+\end{proof}
+
+\end{frame}
+
+\begin{frame}{References}
+\scriptsize
+\begin{thebibliography}{9}
+\setbeamertemplate{bibliography item}[text]
+
+\bibitem{lee}
+J.~M.~Lee,
+\newblock \emph{Introduction to Smooth Manifolds}, 2nd ed.,
+\newblock Graduate Texts in Mathematics 218, Springer, New York, 2013.
+
+\bibitem{tao}
+T.~Tao,
+\newblock \emph{Brouwer's fixed point and invariance of domain theorems, and Hilbert's fifth problem},
+\newblock blog post, \emph{What's New}, \url{https://terrytao.wordpress.com}, 2011.
+\bibitem{daskalakis}
+C.~Daskalakis and G.~Farina,
+\newblock \emph{Lecture 2: Brouwer and Sperner},
+\newblock lecture notes, MIT 6.7980 (Topics in Multiagent Learning), Fall 2026,
+\newblock \url{https://www.mit.edu/~6.7980/brouwer.html}.
+
+\end{thebibliography}
+\end{frame}
+
+
+
+
+
+
+
+
+\end{document}
