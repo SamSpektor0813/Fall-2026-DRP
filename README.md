@@ -1,8 +1,5 @@
 # Dimensional Invariance of Topological Manifolds
 
-Slides and LaTeX source for my Rutgers Directed Reading Program (DRP) talk, Fall 2026, given under the mentorship of a PhD student in the Rutgers Mathematics Department.
-
-📄 **[View the slides (PDF)](slides.pdf)**
 
 ## Theorem
 
